@@ -1,7 +1,7 @@
 # Deployment
 
 ## 1. D1
-Create or select a D1 database in the Cloudflare account. Apply `schema.sql` using Wrangler:
+Use the D1 database configured in `wrangler.toml`. This project uses `sbp_`-prefixed tables so it can safely share the existing `sina_fxi` database without modifying other applications' tables. Apply `schema.sql` using Wrangler:
 
 ```bash
 npx wrangler d1 execute fxi-bot-control --remote --file=./schema.sql
@@ -27,7 +27,7 @@ Use a long, unique panel password and a random SESSION_SECRET / WEBHOOK_SECRET. 
 npx wrangler deploy
 ``
 
-Open the Worker URL and sign in with `PANEL_PASSWORD`. Then use **Connect bot**. The server calls `getMe` and registers the Telegram webhook to `/telegram/webhook`.
+Open `/` for the public site. Sign in at `/panel` with the owner password (`PANEL_PASSWORD`); the owner is redirected to `/admin`. Registered users enter `/app`, and managers enter `/manager`. Then use **Connect bot** from owner settings. The server calls `getMe` and registers the Telegram webhook to `/telegram/webhook`.
 
 ## 4. Telegram permissions
 Add the bot to the target groups and promote it to administrator with only the permissions it needs (delete messages, restrict members, ban users, invite users if welcome verification is enabled). Disable Group Privacy in BotFather if the moderation rules need to inspect ordinary group messages. Telegram may otherwise send only commands, replies, and other limited updates.
