@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE IF NOT EXISTS chats (
+CREATE TABLE IF NOT EXISTS sbp_chats (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   username TEXT,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS chats (
   last_seen_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE IF NOT EXISTS sbp_users (
   id TEXT PRIMARY KEY,
   username TEXT,
   first_name TEXT,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS chat_members (
+CREATE TABLE IF NOT EXISTS sbp_chat_members (
   chat_id TEXT NOT NULL,
   user_id TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'member',
@@ -29,13 +29,13 @@ CREATE TABLE IF NOT EXISTS chat_members (
   PRIMARY KEY (chat_id, user_id)
 );
 
-CREATE TABLE IF NOT EXISTS group_rules (
+CREATE TABLE IF NOT EXISTS sbp_group_rules (
   chat_id TEXT PRIMARY KEY,
   rules_json TEXT NOT NULL DEFAULT '{}',
   updated_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS messages (
+CREATE TABLE IF NOT EXISTS sbp_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   chat_id TEXT NOT NULL,
   user_id TEXT,
@@ -43,10 +43,10 @@ CREATE TABLE IF NOT EXISTS messages (
   content_hash TEXT,
   created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_messages_chat_time ON messages(chat_id, created_at);
-CREATE INDEX IF NOT EXISTS idx_messages_user_time ON messages(chat_id, user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_sbp_messages_chat_time ON sbp_messages(chat_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_sbp_messages_user_time ON sbp_messages(chat_id, user_id, created_at);
 
-CREATE TABLE IF NOT EXISTS events (
+CREATE TABLE IF NOT EXISTS sbp_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   type TEXT NOT NULL,
   chat_id TEXT,
@@ -54,15 +54,15 @@ CREATE TABLE IF NOT EXISTS events (
   detail TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_events_created ON events(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_sbp_events_created ON sbp_events(created_at DESC);
 
-CREATE TABLE IF NOT EXISTS bot_meta (
+CREATE TABLE IF NOT EXISTS sbp_bot_meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS login_attempts (
+CREATE TABLE IF NOT EXISTS sbp_login_attempts (
   ip TEXT PRIMARY KEY,
   attempts INTEGER NOT NULL DEFAULT 0,
   window_start TEXT NOT NULL,
@@ -70,8 +70,8 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 );
 
 
--- Platform accounts are separate from Telegram users collected from updates.
-CREATE TABLE IF NOT EXISTS accounts (
+-- Platform sbp_accounts are separate from Telegram sbp_users collected from updates.
+CREATE TABLE IF NOT EXISTS sbp_accounts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
@@ -81,11 +81,11 @@ CREATE TABLE IF NOT EXISTS accounts (
   created_at TEXT NOT NULL,
   last_login_at TEXT
 );
-CREATE INDEX IF NOT EXISTS idx_accounts_role ON accounts(role, active);
+CREATE INDEX IF NOT EXISTS idx_accounts_role ON sbp_accounts(role, active);
 
 
-CREATE TABLE IF NOT EXISTS processed_updates (
+CREATE TABLE IF NOT EXISTS sbp_processed_updates (
   update_id INTEGER PRIMARY KEY,
   processed_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_processed_updates_time ON processed_updates(processed_at);
+CREATE INDEX IF NOT EXISTS idx_processed_updates_time ON sbp_processed_updates(processed_at);
