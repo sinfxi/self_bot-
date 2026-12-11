@@ -70,7 +70,7 @@ CREATE TABLE IF NOT EXISTS sbp_login_attempts (
 );
 
 
--- Platform sbp_accounts are separate from Telegram sbp_users collected from updates.
+-- Platform accounts are separate from Telegram users collected from updates.
 CREATE TABLE IF NOT EXISTS sbp_accounts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL UNIQUE,
@@ -81,11 +81,11 @@ CREATE TABLE IF NOT EXISTS sbp_accounts (
   created_at TEXT NOT NULL,
   last_login_at TEXT
 );
-CREATE INDEX IF NOT EXISTS idx_accounts_role ON sbp_accounts(role, active);
+CREATE INDEX IF NOT EXISTS idx_sbp_accounts_role ON sbp_accounts(role, active);
 
 
 CREATE TABLE IF NOT EXISTS sbp_processed_updates (
   update_id INTEGER PRIMARY KEY,
   processed_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_processed_updates_time ON sbp_processed_updates(processed_at);
+CREATE INDEX IF NOT EXISTS idx_sbp_processed_updates_time ON sbp_processed_updates(processed_at);
