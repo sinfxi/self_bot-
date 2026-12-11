@@ -89,3 +89,10 @@ CREATE TABLE IF NOT EXISTS sbp_processed_updates (
   processed_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sbp_processed_updates_time ON sbp_processed_updates(processed_at);
+
+
+CREATE TABLE IF NOT EXISTS sbp_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
