@@ -68,3 +68,17 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   window_start TEXT NOT NULL,
   locked_until TEXT
 );
+
+
+-- Platform accounts are separate from Telegram users collected from updates.
+CREATE TABLE IF NOT EXISTS accounts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  display_name TEXT NOT NULL,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('admin','manager','user')),
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  last_login_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_accounts_role ON accounts(role, active);
