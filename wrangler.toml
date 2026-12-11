@@ -1,0 +1,9 @@
+name = "self-bot"
+main = "src/worker.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sina_fxi"
+database_id = "5be11f9b-3d05-44d7-839b-b4754ef743bb"
