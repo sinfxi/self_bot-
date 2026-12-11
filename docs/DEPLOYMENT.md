@@ -4,7 +4,7 @@
 Use the D1 database configured in `wrangler.toml`. This project uses `sbp_`-prefixed tables so it can safely share the existing `sina_fxi` database without modifying other applications' tables. Apply `schema.sql` using Wrangler:
 
 ```bash
-npx wrangler d1 execute fxi-bot-control --remote --file=./schema.sql
+npx wrangler d1 execute sina_fxi --remote --file=./schema.sql
 ```
 
 The account currently has ten D1 databases, so a new database may be blocked by the account limit. Do not delete an existing database to make room without confirming that it is safe to remove. If reusing an existing empty database, update `database_name` and `database_id` in `wrangler.toml`.
