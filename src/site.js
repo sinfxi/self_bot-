@@ -1,4 +1,4 @@
-export const landingPage = String.raw\`<!doctype html>
+export const landingPage = String.raw`<!doctype html>
 <html lang="fa" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><meta name="description" content="Self Bot؛ مرکز مدیریت و پایش ربات‌های تلگرام با گزارش‌های واقعی و کنترل دقیق."><title>Self Bot — مرکز مدیریت ربات تلگرام</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -19,4 +19,4 @@ export const landingPage = String.raw\`<!doctype html>
 <section class="section wrap" id="how"><div class="sectionhead"><h2>راه‌اندازی در سه قدم</h2><p>کنترل کامل دسترسی‌ها و توکن ربات در سمت سرور انجام می‌شود.</p></div><div class="steps"><div class="step"><b>مرحله ۰۱</b><h3>ساخت ربات در BotFather</h3><p>توکن ربات را دریافت کن و فقط در بخش امن Secrets قرار بده.</p></div><div class="step"><b>مرحله ۰۲</b><h3>اتصال و اعطای دسترسی</h3><p>ربات را به گروه اضافه کن و فقط مجوزهای موردنیاز را بده.</p></div><div class="step"><b>مرحله ۰۳</b><h3>مدیریت و پایش</h3><p>از پنل، قوانین را تنظیم کن و رویدادهای واقعی را دنبال کن.</p></div></div></section>
 <section class="section wrap" id="limits"><div class="truth"><div class="ico">✓</div><div><strong>شفافیت، بخشی از محصول است</strong><p>تلگرام فهرست کامل همه گروه‌ها یا تمام اعضای یک گروه را از طریق Bot API در اختیار ربات نمی‌گذارد. اطلاعات این پنل از Updateهایی که تلگرام واقعاً ارسال می‌کند جمع‌آوری می‌شود؛ اقدامات مدیریتی هم به ادمین بودن ربات و مجوزهای مربوط نیاز دارند.</p></div></div></section>
 <section class="wrap"><div class="cta"><div><h2>مدیریت رباتت را شروع کن</h2><p>وارد پنل شو و وضعیت اتصال و امکانات قابل استفاده را بررسی کن.</p></div><a class="btn primary" href="/panel">ورود به Self Bot</a></div></section></main>
-<footer class="wrap"><span>© Self Bot — مرکز مدیریت ربات تلگرام</span><span>Built on Cloudflare Workers</span></footer></body></html>\`;
+<footer class="wrap"><span>© Self Bot — مرکز مدیریت ربات تلگرام</span><span>Built on Cloudflare Workers</span></footer></body></html>`;
